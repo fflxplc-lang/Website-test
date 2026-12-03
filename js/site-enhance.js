@@ -1,4 +1,4 @@
-/* Finowise — homepage motion layer: cinematic banner depth + smooth momentum scroll */
+/* Freedom LifeX — homepage motion layer: cinematic banner depth + smooth momentum scroll */
 (function () {
   function init() {
     /* Scroll parallax on the banner imagery — only the visible slide, using the independent `translate`

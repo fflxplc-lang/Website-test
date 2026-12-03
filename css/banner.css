@@ -994,4 +994,15 @@
 }
 
 /* Lighthouse photo also set here, so it shows even where inline styles are blocked */
-.welcome-scene { background-image: url('../images/banner/lighthouse.jpg'); }
+.welcome-scene { background-image: url('../images/banner/lighthouse-dawn.jpg'); }
+
+/* ===== Freedom LifeX: dawn lighthouse photo on the welcome slide ===== */
+.welcome-slide { background: #16284f; }
+.welcome-scene { background-position: 72% 50% !important; }
+.welcome-slide::before {
+  background: linear-gradient(90deg, rgba(6, 16, 36, 0.80) 0%, rgba(6, 16, 36, 0.52) 38%, rgba(6, 16, 36, 0) 62%) !important;
+}
+@media (max-width: 900px) {
+  .welcome-scene { background-position: 70% 50% !important; }
+  .welcome-slide::before { background: linear-gradient(180deg, rgba(6, 16, 36, 0.78) 0%, rgba(6, 16, 36, 0.55) 55%, rgba(6, 16, 36, 0.30) 100%) !important; }
+}

@@ -1,12 +1,14 @@
-/* Finowise site patch — keeps leads safe if the CRM endpoint is unreachable.
-   If crm.finowisewealthx.in cannot be reached, the enquiry is handed to WhatsApp
+/* Freedom LifeX site patch — keeps leads safe if the CRM endpoint is unreachable.
+   Enquiries go to the Freedom LifeX CRM (boss.freedomlifex.in). If it cannot be reached, the enquiry is handed to WhatsApp
    and the visitor sees a confirmation notice with a direct link. */
 (function () {
   if (window.__fwFetchPatched) return;
   window.__fwFetchPatched = true;
 
-  var CRM_URL = 'https://crm.finowisewealthx.in/api/v1/public/inquiry';
-  var WA_NUMBER = '919137654191';
+  var CRM_URL = 'https://boss.freedomlifex.in/api/v1/public/inquiry';
+  /* the main site script still names the old Finowise CRM address — send those requests to the Freedom LifeX CRM instead */
+  var OLD_CRM_URL = 'https://crm.finowisewealthx.in/api/v1/public/inquiry';
+  var WA_NUMBER = '917977879976';
   var originalFetch = window.fetch;
 
   function buildWhatsAppUrl(p) {
@@ -45,6 +47,10 @@
   }
 
   window.fetch = function (url, opts) {
+    if (typeof url === 'string' && url.indexOf(OLD_CRM_URL) === 0) {
+      url = CRM_URL + url.slice(OLD_CRM_URL.length);
+      arguments[0] = url;
+    }
     var isCrm = typeof url === 'string' && url.indexOf(CRM_URL) === 0;
     if (!isCrm || !opts || !opts.body) return originalFetch.apply(this, arguments);
 
